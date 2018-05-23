@@ -81,3 +81,10 @@ $select = new WebDriverSelect($element);
 $select->selectByVisibleText('Poland');
 $select->selectByValue('pl');
 $select->selectByIndex(13);
+
+## Spuštění ve Firefoxu
+
+```sh
+docker run -p 4444:4444 -p 5900:5900 selenium/standalone-firefox-debug:2.53.1
+vendor/bin/steward run staging firefox -vvv
+```
