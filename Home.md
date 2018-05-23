@@ -27,3 +27,57 @@ vendor/bin/steward run --help
 ```sh
 vendor/bin/steward run staging chrome -vvv
 ```
+
+## První jednoduchý test
+https://demo.sylius.com/ 
+
+**Scénář:**
+"Na detailu produktu se načtou základní informace"
+
+1. Přejdeme na detail produktu
+2. Zboží má očekávaný nadpis
+3. Je uvedena očekávaná cena zboží
+
+### `⇒ git checkout step-1` - jednoduchý test (bez Page objektu)
+### `⇒ git checkout step-1-fixed` - předchozí test s použitím Page objektu
+
+## Načítání elementů na stránce
+
+```php
+$element = $this->findByCss('.foo');
+$element = $this->findByXpath('//table/tr/td[2]//a');
+$elements = $this->findMultipleByCss('.foo');
+```
+### Další způsoby
+`findByClass`, `findById`, `findByName`, `findByLinkText`, `findByPartialLinkText`, `findByTag`
+
+### Tradiční php-webdriver zápis
+```php
+$element = $this->wd->findElement(WebDriverBy::cssSelector('.foo'));
+```
+
+## Další interakce skrze Page Objecty
+### `⇒ git checkout step-2` - použití více Page objektů
+### `⇒ git checkout step-2-fixed` - použití více Page objektů (doimplementované)
+
+## Spuštění pouze jednoho testcase
+vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php
+
+## Spuštění pouze jedné metody jednoho testcase
+vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php --filter testShouldAddProductToCart 
+
+### `⇒ git checkout step-3-fixed`
+
+## Formuláře
+```php
+$element = $this->findByName('name');
+$element->sendKeys('Some text');
+$element->clear();
+$element->submit();
+
+// <select>
+$element = $this->findByName('country');
+$select = new WebDriverSelect($element);
+$select->selectByVisibleText('Poland');
+$select->selectByValue('pl');
+$select->selectByIndex(13);
